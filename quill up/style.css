@@ -1,0 +1,263 @@
+/* --- VARIABLES & RESET --- */
+:root {
+    /* New Mushroom Palette */
+    --bg-forest-deep: #2b3d2b; /* Deep mossy background */
+    --bg-forest-light: #576e53; /* Lighter moss */
+    --mushroom-cream: #fdf6e3; /* Stalk color/Paper */
+    --mushroom-red: #d65d5d;   /* Amanita red */
+    --mushroom-brown: #8c6e53; /* Earthy accents */
+    --moss-green: #87a878;     /* Bright moss accent */
+    --ink: #4a382a;            /* softer brown ink */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-forest-deep);
+    /* A softer, mossy gradient */
+    background-image: radial-gradient(circle at 50% 0%, var(--bg-forest-light) 0%, var(--bg-forest-deep) 80%);
+    font-family: 'Lato', sans-serif;
+    color: var(--mushroom-cream);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* --- HEADER --- */
+header {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    color: var(--mushroom-cream);
+    /* Soft, magical glow shadow */
+    text-shadow: 0 0 15px rgba(253, 246, 227, 0.5), 2px 2px var(--mushroom-brown);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--moss-green);
+    font-weight: bold;
+    font-style: italic;
+    margin-top: -5px;
+    letter-spacing: 1px;
+}
+
+/* --- INPUT AREA --- */
+.input-container {
+    position: relative;
+    width: 500px;
+    margin-bottom: 60px; /* More space for the bouncy quill */
+}
+
+#spell-input {
+    width: 100%;
+    padding: 15px 25px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--ink);
+    background: var(--mushroom-cream);
+    /* Cute, thick, rounded border */
+    border: 4px solid var(--mushroom-red);
+    border-radius: 30px; /* Very round */
+    outline: none;
+    /* Soft internal shadow for depth */
+    box-shadow: inset 0 2px 5px rgba(74, 56, 42, 0.2), 0 5px 15px rgba(0,0,0,0.2);
+    letter-spacing: 1px;
+}
+
+#spell-input::placeholder {
+    color: var(--mushroom-brown);
+    opacity: 0.6;
+}
+
+/* Hidden span - MUST match #spell-input styles exactly */
+#measure-text {
+    visibility: hidden;
+    position: absolute;
+    white-space: pre;
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    padding: 15px 25px;
+    letter-spacing: 1px;
+    pointer-events: none;
+    border: 4px solid transparent; /* match border width */
+}
+
+/* --- MUSHROOM QUILL ANIMATION --- */
+
+.quill-wrapper {
+    position: absolute;
+    top: -55px;
+    left: 20px; 
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 0.1s linear;
+}
+
+.quill-inner {
+    width: 55px;
+    transform-origin: bottom left;
+    /* A little cute bounce */
+    filter: drop-shadow(0px 4px 3px rgba(0,0,0,0.3));
+}
+
+/* RECOLORING THE SVG Paths */
+/* The top feather part becomes a red mushroom cap */
+.quill-svg path:first-child {
+    fill: var(--mushroom-red);
+    stroke: var(--mushroom-cream); /* Adds "spots" effect to edges */
+    stroke-width: 2;
+    stroke-dasharray: 5, 5; /* Dashed line looks like spots/gills */
+}
+
+/* The nib becomes the stalk */
+.quill-svg path:last-child {
+    fill: var(--mushroom-cream);
+    stroke: var(--mushroom-brown);
+    stroke-width: 1;
+}
+
+.quill-wrapper.writing .quill-inner {
+    /* Faster, bouncier animation for cuteness */
+    animation: write 0.15s infinite alternate ease-in-out;
+}
+
+@keyframes write {
+    0% { transform: translateY(0) rotate(0deg) scale(1); }
+    100% { transform: translateY(-8px) rotate(-8deg) scale(1.05); }
+}
+
+/* --- BOARD LAYOUT --- */
+.board {
+    display: flex;
+    gap: 35px;
+    width: 90%;
+    max-width: 1100px;
+    height: 60vh;
+}
+
+.column {
+    flex: 1;
+    /* Semi-transparent creamy background, like a mushroom slice */
+    background: rgba(253, 246, 227, 0.15);
+    /* Organic, wavy border look using thicker borders and radius */
+    border: 3px solid var(--moss-green);
+    border-radius: 25px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.column.drag-over {
+    background: rgba(214, 93, 93, 0.2); /* Red tint on drag */
+    border-color: var(--mushroom-red);
+    transform: scale(1.02);
+}
+
+.col-header {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--mushroom-cream);
+    text-align: center;
+    /* Cute dotted underline */
+    border-bottom: 3px dotted var(--mushroom-red);
+    padding-bottom: 12px;
+    text-shadow: 1px 1px var(--ink);
+}
+
+/* --- CARD STYLING --- */
+.card {
+    background: var(--mushroom-cream);
+    color: var(--ink);
+    padding: 18px 35px 18px 20px;
+    /* Asymmetric rounded corners for an organic feel */
+    border-radius: 20px 20px 20px 8px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    font-weight: 600;
+    cursor: grab;
+    /* Soft, puffy shadow */
+    box-shadow: 0 4px 8px rgba(74, 56, 42, 0.15);
+    position: relative;
+    animation: spawn 0.4s ease-out;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+    border-top: 3px solid var(--mushroom-red); /* Little red cap top */
+}
+
+.card:hover {
+    transform: rotate(-2deg) scale(1.03) translateY(-3px);
+    box-shadow: 0 8px 15px rgba(74, 56, 42, 0.25);
+    background: #fffdf5; /* Slightly brighter on hover */
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card.dragging {
+    opacity: 0.6;
+    transform: scale(0.95) rotate(3deg);
+}
+
+/* --- DELETE BUTTON (Cute Berry 'X') --- */
+.delete-btn {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--mushroom-red);
+    color: var(--mushroom-cream);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%; /* Make it a circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lato', sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.card:hover .delete-btn {
+    opacity: 1;
+}
+
+.delete-btn:hover {
+    transform: scale(1.15);
+    background: #ff7b7b;
+}
+
+/* --- DONE STATE (Returned to the earth) --- */
+#done .card {
+    background: #d0e0c0; /* Mossy green tint */
+    color: var(--bg-forest-deep);
+    text-decoration: line-through;
+    opacity: 0.9;
+    border-top: 3px solid var(--moss-green);
+    border-left: none;
+}
+
+@keyframes spawn {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
